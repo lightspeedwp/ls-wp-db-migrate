@@ -106,7 +106,7 @@ decompress_file() {
     fi
 
     # Check if file is gzip compressed
-    if ! file "$input" | grep -q "gzip compressed"; then
+    if ! is_compressed "$input"; then
         echo -e "${YELLOW}Warning: File doesn't appear to be gzip compressed${NC}"
     fi
 
@@ -134,7 +134,9 @@ decompress_file() {
     return 0
 }
 
-# Check if a file is compressed
+# Check if a file is gzip compressed
+# Reads the gzip magic bytes (1f 8b) instead of relying on the `file` command,
+# which is not installed on every host (for example minimal Linux images).
 is_compressed() {
     local file="$1"
 
@@ -142,8 +144,9 @@ is_compressed() {
         return 1
     fi
 
-    file "$file" | grep -q "gzip compressed"
-    return $?
+    local magic
+    magic=$(od -An -tx1 -N2 "$file" 2>/dev/null | tr -d ' \n')
+    [[ "$magic" == "1f8b" ]]
 }
 
 # Auto-detect and decompress if needed
