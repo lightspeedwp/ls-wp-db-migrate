@@ -180,7 +180,7 @@ describe('lib-studio-api.sh — Studio API Utilities', () => {
         const result = execSync(`bash -c "
             source ${libPath}
             studio_get_database_tables '${testSitePath}' 2>&1 || true
-        "`, { stdio: 'pipe' }).toString();
+        "`, { stdio: 'pipe', env: envWithoutWp }).toString();
 
         // Either: function works and returns tables, or it reports missing wp-cli
         // This test verifies the function doesn't crash in either case
