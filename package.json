@@ -19,7 +19,7 @@
     "lint:sh": "shellcheck --severity=error scripts/*.sh"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.24.3"
+    "@anthropic-ai/sdk": "^1.16.0"
   },
   "devDependencies": {
     "eslint": "^10.14.0",
