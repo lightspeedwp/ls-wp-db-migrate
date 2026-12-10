@@ -11,10 +11,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Use Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
           cache: 'npm'
@@ -35,7 +35,12 @@ jobs:
         run: |
           for file in *.json .claude/*.json; do
             if [ -f "$file" ]; then
-              node -e "JSON.parse(require('fs').readFileSync('$file', 'utf8'))" && echo "✓ $file" || { echo "✗ $file"; exit 1; }
+              if node -e "JSON.parse(require('fs').readFileSync('$file', 'utf8'))"; then
+                echo "✓ $file"
+              else
+                echo "✗ $file"
+                exit 1
+              fi
             fi
           done
 
