@@ -22,7 +22,7 @@
     "@anthropic-ai/sdk": "^0.24.3"
   },
   "devDependencies": {
-    "eslint": "^10.14.0",
+    "eslint": "^10.17.0",
     "jest": "^30.5.2",
     "lefthook": "^2.2.4",
     "markdownlint-cli": "^0.50.0",
